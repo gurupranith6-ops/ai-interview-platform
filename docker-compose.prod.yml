@@ -1,0 +1,57 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: ai-interview-db-prod
+    environment:
+      POSTGRES_DB: ai_interview
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgrespassword
+    volumes:
+      - pgdata_prod:/var/lib/postgresql/data
+    expose:
+      - "5432"
+    networks:
+      - platform-network
+    restart: always
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: ai-interview-backend-prod
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://db:5432/ai_interview
+      - SPRING_DATASOURCE_USERNAME=postgres
+      - SPRING_DATASOURCE_PASSWORD=postgrespassword
+      - SPRING_JPA_HIBERNATE_DDL_AUTO=update
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-MOCK_KEY}
+    expose:
+      - "8080"
+    depends_on:
+      - db
+    networks:
+      - platform-network
+    restart: always
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: ai-interview-frontend-prod
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    networks:
+      - platform-network
+    restart: always
+
+networks:
+  platform-network:
+    driver: bridge
+
+volumes:
+  pgdata_prod:
+    driver: local

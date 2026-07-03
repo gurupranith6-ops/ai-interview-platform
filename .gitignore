@@ -1,0 +1,28 @@
+# Maven compile targets
+backend/target/
+backend/*.jar
+backend/*.war
+
+# Node dependencies and build
+frontend/node_modules/
+frontend/dist/
+frontend/.env*
+
+# IDE/Tooling configurations
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw*
+.DS_Store
+Thumbs.db
+
+# Database / Docker / Uploads data
+pgdata/
+pgdata_prod/
+backend/uploads/
+
+# Local configuration
+.env
