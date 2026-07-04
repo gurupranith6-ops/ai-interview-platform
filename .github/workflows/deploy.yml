@@ -43,5 +43,5 @@ jobs:
       - name: Install & Compile Client
         run: |
           cd frontend
-          npm ci
+          npm install
           npm run build
