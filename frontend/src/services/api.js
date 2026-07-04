@@ -1,7 +1,14 @@
 import axios from 'axios';
 
+const getBaseURL = () => {
+  if (window.location.port === '' || window.location.port === '80') {
+    return '/api';
+  }
+  return `http://${window.location.hostname}:8080/api`;
+};
+
 const api = axios.create({
-  baseURL: 'http://localhost:8080/api',
+  baseURL: getBaseURL(),
   headers: {
     'Content-Type': 'application/json',
   },
