@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate, Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
-import { ShieldAlert, LogIn, Mail, Lock, Cpu } from 'lucide-react';
+import { ShieldAlert, LogIn, Mail, Lock, Cpu, CheckCircle2 } from 'lucide-react';
 import Spinner from '../components/Spinner';
 
 const LoginPage = () => {
@@ -9,14 +9,23 @@ const LoginPage = () => {
   const [password, setPassword] = useState('');
   const [errors, setErrors] = useState({});
   const [submitError, setSubmitError] = useState('');
+  const [successMessage, setSuccessMessage] = useState('');
   const { login, isAuthenticated, loading } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
 
   useEffect(() => {
     if (isAuthenticated) {
       navigate('/');
     }
   }, [isAuthenticated, navigate]);
+
+  useEffect(() => {
+    if (location.state?.message) {
+      setSuccessMessage(location.state.message);
+      window.history.replaceState({}, document.title);
+    }
+  }, [location]);
 
   const validate = () => {
     const tempErrors = {};
@@ -66,6 +75,13 @@ const LoginPage = () => {
           </h2>
           <p className="text-brand-textMuted text-xs mt-1.5">Sign in to resume your placement preparations</p>
         </div>
+
+        {successMessage && (
+          <div className="mb-6 flex items-start gap-2.5 p-3 rounded-lg bg-brand-success/15 border border-brand-success/35 text-brand-success text-xs animate-fade-in">
+            <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
+            <span>{successMessage}</span>
+          </div>
+        )}
 
         {submitError && (
           <div className="mb-6 flex items-start gap-2.5 p-3 rounded-lg bg-brand-error/10 border border-brand-error/30 text-brand-error text-xs">

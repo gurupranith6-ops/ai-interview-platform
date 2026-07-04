@@ -46,7 +46,7 @@ const RegisterPage = () => {
 
     try {
       await register({ firstName, lastName, email, password });
-      navigate('/');
+      navigate('/login', { state: { message: 'Registration successful! Please log in to your account.' } });
     } catch (err) {
       console.error(err);
       const msg = err.response?.data?.error || 
