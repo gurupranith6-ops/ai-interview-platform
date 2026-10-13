@@ -79,7 +79,7 @@ public class GeminiClient {
         }
 
         try {
-            String url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=" + apiKey;
+            String url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=" + apiKey;
 
             String systemInstructions = "You are an expert ATS (Applicant Tracking System) parser and technical recruiter. " +
                     "Analyze the candidate's resume text against the target job role. " +
